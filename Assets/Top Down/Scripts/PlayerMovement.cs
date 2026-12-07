@@ -28,12 +28,19 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
         //You've seen this movement code before
         Vector2 vel = Vector2.zero;
         if (Keyboard.current.dKey.isPressed)
+        {
             vel.x = Speed;
+            sr.flipX = false;
+        }
         else if (Keyboard.current.aKey.isPressed)
+        {
             vel.x = -Speed;
+            sr.flipX = true;
+        }
         if (Keyboard.current.wKey.isPressed)
             vel.y = Speed;
         else if (Keyboard.current.sKey.isPressed)

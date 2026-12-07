@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class CommuteManager : MonoBehaviour
 {
@@ -18,9 +19,10 @@ public class CommuteManager : MonoBehaviour
     public float missedTrainPenalty = 30f; // Haven't implemented fully
 
     public Transform platformTrain;
-    public Transform trainArrivePos;
-    public Transform trainOffscreenRight;
-    public Transform trainOffscreenLeft;
+    public Vector3 trainArrivePos;
+    public float offscreenDist = 75f;
+    public Vector3 trainOffscreenRight;
+    public Vector3 trainOffscreenLeft;
     public float trainSpeed = 14f;
 
     public SpriteRenderer[] platformDoorRenderers;
@@ -29,14 +31,20 @@ public class CommuteManager : MonoBehaviour
 
     public Transform player;
     public Transform cameraTransform;
-    public Transform trainInteriorSpawn;
 
     private bool isNearPlatformDoor = false;
 
     void Start()
     {
-        if (platformTrain != null && trainOffscreenRight != null)
-            platformTrain.position = trainOffscreenRight.position;
+        if (platformTrain != null)
+        {
+            trainArrivePos = platformTrain.position;
+
+            trainOffscreenRight = trainArrivePos + new Vector3(offscreenDist, 0f, 0f);
+            trainOffscreenLeft = trainArrivePos + new Vector3(-offscreenDist, 0f, 0f);
+
+            platformTrain.position = trainOffscreenRight;
+        }
 
         SetDoorsVisual(false);
     }
@@ -61,7 +69,7 @@ public class CommuteManager : MonoBehaviour
         {
             platformTrain.position = Vector3.MoveTowards(
                 platformTrain.position,
-                trainArrivePos.position,
+                trainArrivePos,
                 trainSpeed * Time.deltaTime
             );
         }
@@ -69,7 +77,7 @@ public class CommuteManager : MonoBehaviour
         {
             platformTrain.position = Vector3.MoveTowards(
                 platformTrain.position,
-                trainOffscreenLeft.position,
+                trainOffscreenLeft,
                 trainSpeed * Time.deltaTime
             );
         }
@@ -80,9 +88,9 @@ public class CommuteManager : MonoBehaviour
         switch (currentState)
         {
             case CommuteState.TrainArriving:
-                if (Vector3.Distance(platformTrain.position, trainArrivePos.position) < 0.05f)
+                if (Vector3.Distance(platformTrain.position, trainArrivePos) < 0.05f)
                 {
-                    platformTrain.position = trainArrivePos.position;
+                    platformTrain.position = trainArrivePos;
                     currentState = CommuteState.BoardingOpen;
                     stateTime = 8f;
                     SetDoorsVisual(true);
@@ -100,9 +108,9 @@ public class CommuteManager : MonoBehaviour
                 break;
 
             case CommuteState.TrainDeparting:
-                if (Vector3.Distance(platformTrain.position, trainOffscreenLeft.position) < 0.05f)
+                if (Vector3.Distance(platformTrain.position, trainOffscreenLeft) < 0.05f)
                 {
-                    platformTrain.position = trainOffscreenRight.position;
+                    platformTrain.position = trainOffscreenRight;
                     currentState = CommuteState.TrainArriving;
                     stateTime = 2f;
                 }
@@ -118,8 +126,8 @@ public class CommuteManager : MonoBehaviour
         if (currentState == CommuteState.BoardingOpen && isNearPlatformDoor)
         {
             SetDoorsVisual(false);
-            TeleportPlayer(trainInteriorSpawn.position);
-            currentState = CommuteState.SuccessfullyBoarded;
+            SceneManager.LoadScene("Interior");
+           currentState = CommuteState.SuccessfullyBoarded;
         }
     }
 
@@ -130,15 +138,6 @@ public class CommuteManager : MonoBehaviour
         {
             if (sr != null)
                 sr.color = isOpen ? doorsOpenColor : doorsClosedColor;
-        }
-    }
-
-    void TeleportPlayer(Vector3 targetPos)
-    {
-        player.position = targetPos;
-        if (cameraTransform != null)
-        {
-            cameraTransform.position = new Vector3(targetPos.x, targetPos.y, cameraTransform.position.z);
         }
     }
 
