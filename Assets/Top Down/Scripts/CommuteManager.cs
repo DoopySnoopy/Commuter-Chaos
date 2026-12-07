@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.Tilemaps;
 
 public class CommuteManager : MonoBehaviour
 {
@@ -25,9 +26,9 @@ public class CommuteManager : MonoBehaviour
     public Vector3 trainOffscreenLeft;
     public float trainSpeed = 14f;
 
-    public SpriteRenderer[] platformDoorRenderers;
-    public Color doorsOpenColor = new Color(0.6f, 1f, 0.6f, 1f); // Temporary until doors open sprite applied
-    public Color doorsClosedColor = Color.white;
+    public TilemapRenderer[] platformDoorTile;
+    public Sprite openedSprite;
+    public Sprite closedSprite;
 
     public Transform player;
     public Transform cameraTransform;
@@ -46,7 +47,7 @@ public class CommuteManager : MonoBehaviour
             platformTrain.position = trainOffscreenRight;
         }
 
-        SetDoorsVisual(false);
+        SetDoorsOpen(false);
     }
 
     void Update()
@@ -93,14 +94,14 @@ public class CommuteManager : MonoBehaviour
                     platformTrain.position = trainArrivePos;
                     currentState = CommuteState.BoardingOpen;
                     stateTime = 8f;
-                    SetDoorsVisual(true);
+                    SetDoorsOpen(true);
                 }
                 break;
 
             case CommuteState.BoardingOpen:
                 if (stateTime <= 0f)
                 {
-                    SetDoorsVisual(false);
+                    SetDoorsOpen(false);
                     isNearPlatformDoor = false;
                     totalCommuteTime += missedTrainPenalty;
                     currentState = CommuteState.TrainDeparting;
@@ -125,19 +126,31 @@ public class CommuteManager : MonoBehaviour
         // Board the train successfully
         if (currentState == CommuteState.BoardingOpen && isNearPlatformDoor)
         {
-            SetDoorsVisual(false);
+            SetDoorsOpen(false);
             SceneManager.LoadScene("Interior");
            currentState = CommuteState.SuccessfullyBoarded;
         }
     }
 
-    void SetDoorsVisual(bool isOpen) // temporary until I have an opened door sprite
+    void SetDoorsOpen(bool isOpen)
     {
-        if (platformDoorRenderers == null) return;
-        foreach (var sr in platformDoorRenderers)
+        if (platformDoorTile == null) return;
+
+        TileBase targetTile = isOpen ? openedSprite : closedSprite;
+
+        foreach (var tilemap in platformDoorTile)
         {
-            if (sr != null)
-                sr.color = isOpen ? doorsOpenColor : doorsClosedColor;
+            if (tilemap == null) continue;
+
+            // Loop through all painted cells in the tilemap and swap the tile
+            BoundsInt bounds = tilemap.cellBounds;
+            foreach (var pos in bounds.allPositionsWithin)
+            {
+                if (tilemap.HasTile(pos))
+                {
+                    tilemap.SetTile(pos, targetTile);
+                }
+            }
         }
     }
 

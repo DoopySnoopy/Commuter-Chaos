@@ -2815,6 +2815,8 @@ GameObject:
   - component: {fileID: 950234499}
   - component: {fileID: 950234498}
   - component: {fileID: 950234500}
+  - component: {fileID: 950234502}
+  - component: {fileID: 950234501}
   m_Layer: 0
   m_Name: Doors
   m_TagString: PlatformDoor
@@ -3341,6 +3343,30 @@ TilemapCollider2D:
   m_MaximumTileChangeCount: 1000
   m_ExtrusionFactor: 0
   m_UseDelaunayMesh: 0
+--- !u!114 &950234501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 950234496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c050655682359b04b8b75263b5a0e073, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+--- !u!114 &950234502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 950234496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a01b585355b2b8478d6c1db2f08bd97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &1065319457
 GameObject:
   m_ObjectHideFlags: 0
@@ -12657,9 +12683,10 @@ MonoBehaviour:
   trainOffscreenRight: {x: 87.3, y: 0, z: 0}
   trainOffscreenLeft: {x: -90.1, y: 0, z: 0}
   trainSpeed: 14
-  platformDoorRenderers: []
-  doorsOpenColor: {r: 0.6, g: 1, b: 0.6, a: 1}
-  doorsClosedColor: {r: 1, g: 1, b: 1, a: 1}
+  platformDoorRenderers:
+  - {fileID: 0}
+  openedSprite: {fileID: 21300000, guid: f1bbc936009dd5942b67a3afab662e00, type: 3}
+  closedSprite: {fileID: 21300000, guid: 3556a4d8dff4e65488629565cee9c42a, type: 3}
   player: {fileID: 914727213}
   cameraTransform: {fileID: 398996336}
 --- !u!4 &2022580073
