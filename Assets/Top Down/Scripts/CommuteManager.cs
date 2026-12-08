@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -16,8 +17,6 @@ public class CommuteManager : MonoBehaviour
 
     public CommuteState currentState = CommuteState.TrainArriving;
     public float stateTime = 2f;
-    public float totalCommuteTime = 0f;
-    public float missedTrainPenalty = 30f; // Haven't implemented fully
 
     public Transform platformTrain;
     public Vector3 trainArrivePos;
@@ -26,14 +25,12 @@ public class CommuteManager : MonoBehaviour
     public Vector3 trainOffscreenLeft;
     public float trainSpeed = 14f;
 
-    public TilemapRenderer[] platformDoorTile;
-    public Sprite openedSprite;
-    public Sprite closedSprite;
-
+    public Door platformDoor;
     public Transform player;
     public Transform cameraTransform;
 
     private bool isNearPlatformDoor = false;
+ 
 
     void Start()
     {
@@ -46,15 +43,16 @@ public class CommuteManager : MonoBehaviour
 
             platformTrain.position = trainOffscreenRight;
         }
-
-        SetDoorsOpen(false);
+        if (platformDoor != null)
+        {
+            platformDoor.SetVisible(false);
+            platformDoor.SetOpen(false);
+        }
     }
 
     void Update()
     {
         if (currentState == CommuteState.SuccessfullyBoarded) return;
-
-        totalCommuteTime += Time.deltaTime;
         stateTime -= Time.deltaTime;
 
         HandleTrainMov();
@@ -94,16 +92,24 @@ public class CommuteManager : MonoBehaviour
                     platformTrain.position = trainArrivePos;
                     currentState = CommuteState.BoardingOpen;
                     stateTime = 8f;
-                    SetDoorsOpen(true);
+                    if (platformDoor != null)
+                    {
+                        platformDoor.SetVisible(true);
+                        platformDoor.SetOpen(true);
+                    }
+
                 }
                 break;
 
             case CommuteState.BoardingOpen:
                 if (stateTime <= 0f)
                 {
-                    SetDoorsOpen(false);
+                    if (platformDoor != null)
+                    {
+                        platformDoor.SetVisible(false);
+                        platformDoor.SetOpen(false);
+                    }
                     isNearPlatformDoor = false;
-                    totalCommuteTime += missedTrainPenalty;
                     currentState = CommuteState.TrainDeparting;
                 }
                 break;
@@ -126,31 +132,12 @@ public class CommuteManager : MonoBehaviour
         // Board the train successfully
         if (currentState == CommuteState.BoardingOpen && isNearPlatformDoor)
         {
-            SetDoorsOpen(false);
+            if (platformDoor != null)
+            {
+                platformDoor.SetOpen(false);
+            }
             SceneManager.LoadScene("Interior");
            currentState = CommuteState.SuccessfullyBoarded;
-        }
-    }
-
-    void SetDoorsOpen(bool isOpen)
-    {
-        if (platformDoorTile == null) return;
-
-        TileBase targetTile = isOpen ? openedSprite : closedSprite;
-
-        foreach (var tilemap in platformDoorTile)
-        {
-            if (tilemap == null) continue;
-
-            // Loop through all painted cells in the tilemap and swap the tile
-            BoundsInt bounds = tilemap.cellBounds;
-            foreach (var pos in bounds.allPositionsWithin)
-            {
-                if (tilemap.HasTile(pos))
-                {
-                    tilemap.SetTile(pos, targetTile);
-                }
-            }
         }
     }
 
