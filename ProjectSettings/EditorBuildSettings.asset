@@ -35,5 +35,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Top Down/End.unity
     guid: 718d1c94caf274a49a213af4dba48fba
+  - enabled: 1
+    path: Assets/Top Down/Title.unity
+    guid: 7d16ed5c50fbb0642bb7325f8d016805
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
