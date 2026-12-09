@@ -5,10 +5,10 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Platformer/Platformer.unity
     guid: 2cda990e2423bbf4892e6590ba056729
-  - enabled: 1
+  - enabled: 0
     path: Assets/Breakout/Breakout.unity
     guid: 1717008e34f991d4bab044593abf4481
   - enabled: 1
@@ -23,5 +23,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Top Down/Interior.unity
     guid: 49caa535f8aa9a64292fbbe217ee86c8
+  - enabled: 1
+    path: Assets/Top Down/Mouse Train.unity
+    guid: 8360073dda43eeb459632ad3d5622e88
+  - enabled: 1
+    path: Assets/Top Down/Spider.unity
+    guid: 126b3660aa627224c83c701b09ea901e
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
