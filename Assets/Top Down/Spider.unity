@@ -301,6 +301,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1775168984}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &149124918
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 149124920}
+  - component: {fileID: 149124919}
+  m_Layer: 0
+  m_Name: Spawn_Cart3Left
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &149124919
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 149124918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36bdc5d4060ce124e806d0a28c37eee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  spawnId: FromCart3Left
+--- !u!4 &149124920
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 149124918}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -18.98, y: -0.02, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &249521509
 GameObject:
   m_ObjectHideFlags: 0
@@ -860,8 +905,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a15a650bf2f15d948b7d84339df8e8b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  nextScene: Spider
-  targetSpawnId: FromCart2Right
+  nextScene: Scary
+  targetSpawnId: FromCart4Left
 --- !u!61 &734153179
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2346,7 +2391,7 @@ GameObject:
   - component: {fileID: 1469699743}
   - component: {fileID: 1469699742}
   m_Layer: 0
-  m_Name: SpawnCart2Right
+  m_Name: SpawnCart3Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2423,7 +2468,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36bdc5d4060ce124e806d0a28c37eee6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  spawnId: FromCart2Right
+  spawnId: FromCart3Right
 --- !u!4 &1469699744
 Transform:
   m_ObjectHideFlags: 0
@@ -3292,51 +3337,6 @@ Transform:
   m_Children:
   - {fileID: 2117213745}
   - {fileID: 1463413488}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2100664070
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2100664072}
-  - component: {fileID: 2100664071}
-  m_Layer: 0
-  m_Name: Spawn_Cart1Right
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2100664071
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2100664070}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 36bdc5d4060ce124e806d0a28c37eee6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  spawnId: FromCart1Right
---- !u!4 &2100664072
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2100664070}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -18.98, y: -0.99, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2117213744
@@ -5098,12 +5098,12 @@ SceneRoots:
   - {fileID: 1728447065}
   - {fileID: 1875104677}
   - {fileID: 1469699744}
+  - {fileID: 149124920}
+  - {fileID: 1768339510}
+  - {fileID: 734153180}
   - {fileID: 1775168981}
   - {fileID: 1072752196}
   - {fileID: 1661697331}
-  - {fileID: 2100664072}
-  - {fileID: 1768339510}
-  - {fileID: 734153180}
   - {fileID: 891768802}
   - {fileID: 1304890763}
   - {fileID: 1166706022}
